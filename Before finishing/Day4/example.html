@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings</title>
+</head>
+<body>
+    <div>
+                <h2>Booking Details</h2>
+                <p>After booking a session, you will receive a confirmation email with the details of your appointment. Please ensure to check your email and follow any instructions provided.</p>
+            <table border="1" cellpadding="5" cellspacing="5">
+            <thead>
+                 <th>Name</th>
+                 <th>Email</th>
+                 <th>Phone</th>
+                 <th>Date</th>
+                 <th>Service</th>
+                 <th>Delete row</th>
+            </thead>
+            <tbody id="table-body">
+                
+            </tbody>
+        </table>
+        </div>
+            </div>
+           
+    <script>
+          
+function displayBookings() {
+
+    let bookings = JSON.parse(
+        localStorage.getItem("bookingDetails")
+    ) ;
+
+    tablebody.innerHTML = "";
+
+    bookings.forEach((booking, index) => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${booking.name}</td>
+            <td>${booking.email}</td>
+            <td>${booking.phone}</td>
+            <td>${booking.date}</td>
+            <td>${booking.service}</td>
+        `;
+
+        tablebody.appendChild(row);
+
+    });
+
+}
+    displayBookings();
+
+    </script>
+</body>
+</html>

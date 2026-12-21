@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <style>
+        form{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+        }
+    </style> -->
+    
+</head>
+<body>
+    <div>
+        
+        <form id="form">   
+            <h1>Registration Form</h1>
+            
+            <label>Name:</label>
+            <input type="text" id="name" placeholder="Enter with caps" name="Name">
+            <label>Age:</label>
+            <input type="number" id="age" min="18" max="58" name="Age" >
+            <label>Email:</label>
+            <input type="email" id="email" name="email" >
+            <label>Date_of_Birth:</label>
+            <input type="date" id="date"      name="date" >
+            <label>Password:</label>
+            <input type="password" id="password" name="password" >
+            <input type="submit" value="Submit" >
+            
+        </form>
+    </div>
+    <div>
+        <table border="1" cellpadding="5" cellspacing="5">
+            <thead>
+                 <th>Name</th>
+                  <th>Age</th>
+                 <th>Email</th>
+                 <th>Password</th>
+                 <th>Delete row</th>
+            </thead>
+            <tbody id="table-body">
+                
+            </tdody>
+        </table>
+
+    </div>
+    <script defer>
+        const registrationform=document.getElementById("form");
+        const tablebody=document.getElementById("table-body");
+
+       registrationform.addEventListener("submit",(e)=>{
+        event.preventDefault();
+      const  nameinput=document.getElementById("name").value;
+      const  ageinput=document.getElementById("age").value;
+      const  emailinput=document.getElementById("email").value;
+      const  dateinput=document.getElementById("date").value;
+      const  passwordinput=document.getElementById("password").value;
+      
+     const row=document.createElement("tr");
+
+     const namecell=document.createElement("td");
+     namecell.textContent=nameinput;
+     const agecell=document.createElement("td");
+     agecell.textContent=ageinput;
+     const emailcell=document.createElement("td");
+     emailcell.textContent=emailinput;
+     const passwordcell=document.createElement("td");
+     passwordcell.textContent=passwordinput;
+
+     const activecell=document.createElement("td");
+
+     const deleteButton=document.createElement("button");
+     deleteButton.type="button";
+     deleteButton.textContent="Delete";
+     deleteButton.className="del-btn";
+     deleteButton.addEventListener("click",()=>{
+        row.remove();
+     })
+     activecell.appendChild(deleteButton);
+
+     row.append(namecell,agecell,emailcell,passwordcell,activecell);
+     tablebody.appendChild(row);
+
+
+        form.reset();
+      })
+    </script>
+    
+</body>
+</html>
