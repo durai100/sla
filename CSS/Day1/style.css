@@ -1,0 +1,11 @@
+.task-3{
+    background-color: bisque;
+     width: 300px;
+    padding-left:50px
+}
+button{
+    background-color:blue;
+    color:white;
+    padding: 10px;
+    margin: 10px;
+}
